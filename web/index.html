@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pindo 拼豆图纸生成器</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>拼豆图纸生成器</h1>
+      <p>欢迎使用本程序生成拼豆图纸！</p>
+    </header>
+
+    <section class="panel controls">
+      <div class="row">
+        <label>上传图片</label>
+        <div id="uploadDropArea" class="upload-drop" tabindex="0">
+          <input id="imageInput" class="sr-only" type="file" accept="image/*" />
+          <div id="uploadDropText" class="upload-drop-text">将图片拖拽到上传区域即可上传，或点击选择图片</div>
+        </div>
+      </div>
+      <div class="row">
+        <label>图纸尺寸</label>
+        <div class="size-inputs">
+          <label class="size-label">宽<input id="widthInput" type="number" min="8" max="200" value="50" /></label>
+          <span class="size-sep">×</span>
+          <label class="size-label">高<input id="heightInput" type="number" min="8" max="200" value="50" /></label>
+          <span class="size-hint">格</span>
+        </div>
+      </div>
+      <div class="row">
+        <label>颜色数量</label>
+        <div class="slider-wrap">
+          <input id="colorCountSlider" type="range" min="4" max="48" step="1" value="16" />
+          <div class="slider-text">目标颜色：<span id="colorCountValue">16</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <label>模式</label>
+        <select id="modeSelect">
+          <option value="fine">精细还原</option>
+          <option value="rough">粗略还原</option>
+          <option value="simple">简单色彩</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>导入色板</label>
+        <div class="palette-import">
+          <input id="paletteInput" class="sr-only" type="file" accept=".json,.csv" />
+          <button id="paletteImportBtn" type="button" class="btn-secondary">选择色板文件（JSON / CSV）</button>
+          <span id="paletteFileName" class="palette-file-name"></span>
+          <button id="paletteResetBtn" type="button" class="btn-secondary">重置为默认</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>色系筛选</label>
+        <div class="filter-wrap">
+          <div class="filter-inline">
+            <select id="seriesModeSelect">
+              <option value="no">没有</option>
+              <option value="has">有</option>
+            </select>
+            <div class="series-picker">
+              <button id="seriesPickerBtn" type="button" class="series-picker-btn">点击选择色系</button>
+              <div id="seriesMenu" class="series-menu hidden">
+                <div id="seriesMenuList" class="series-menu-list"></div>
+              </div>
+            </div>
+          </div>
+          <div id="seriesCodesList" class="missing-list"></div>
+        </div>
+      </div>
+      <div class="row">
+        <label>单色筛选</label>
+        <div class="filter-wrap">
+          <div class="filter-inline">
+            <select id="singleModeSelect">
+              <option value="no">没有</option>
+              <option value="has">有</option>
+            </select>
+            <input id="missingCodeInput" type="text" placeholder="可输入单个色号后按回车录入，点击已录入色号可删除" />
+          </div>
+          <div id="missingCodesList" class="missing-list"></div>
+        </div>
+      </div>
+      <div class="row actions">
+        <button id="generateBtn">生成图纸</button>
+        <button id="downloadPixelBtn" disabled>下载像素图</button>
+        <button id="downloadPatternBtn" disabled>下载拼豆图纸</button>
+        <button id="downloadCsvBtn" disabled>下载色号统计CSV</button>
+      </div>
+    </section>
+
+    <section class="panel output">
+      <div>
+        <h2>像素预览</h2>
+        <canvas id="pixelCanvas"></canvas>
+      </div>
+      <div>
+        <h2>拼豆图纸</h2>
+        <canvas id="patternCanvas"></canvas>
+      </div>
+    </section>
+
+    <section class="panel stats">
+      <h2>色号统计</h2>
+      <div id="statsMeta"></div>
+      <div id="statsBody" class="stats-grid"></div>
+    </section>
+  </main>
+
+  <script src="./palette.default.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
